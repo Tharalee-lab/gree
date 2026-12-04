@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sun Trainings — Learn what's next</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: {
+              950: '#050811',
+              900: '#090E1C',
+              850: '#0E1529',
+              800: '#141E38',
+            },
+            cobalt: {
+              400: '#60A5FA',
+              500: '#3B82F6',
+              600: '#2563EB',
+            },
+            volt: {
+              300: '#D9F99D',
+              400: '#BEF264',
+              500: '#A3E635',
+            },
+            coral: {
+              400: '#FB7185',
+              500: '#F43F5E',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Ambient cyber mesh & dot matrix */
+    body {
+      background-color: #050811;
+      color: #F8FAFC;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(190, 242, 100, 0.10) 0%, transparent 38%),
+        radial-gradient(circle at 50% 60%, rgba(244, 63, 94, 0.06) 0%, transparent 48%);
+    }
+
+    .bg-dot-matrix {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .text-volt-gradient {
+      background: linear-gradient(110deg, #BEF264 0%, #60A5FA 55%, #FB7185 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glass panels & hover glow */
+    .glass-panel {
+      background: rgba(14, 21, 41, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(20, 30, 56, 0.85) 0%, rgba(9, 14, 28, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(190, 242, 100, 0.45);
+      box-shadow: 0 22px 50px -12px rgba(59, 130, 246, 0.25), 0 0 25px -5px rgba(190, 242, 100, 0.12);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating HUD motion */
+    @keyframes hudFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .hud-float-1 { animation: hudFloat 5.5s ease-in-out infinite; }
+    .hud-float-2 { animation: hudFloat 5.5s ease-in-out 2.2s infinite; }
+
+    .course-card.hidden-card {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-volt-400 selection:text-void-950 overflow-x-hidden">
+
+  <!-- Top Telemetry Bar -->
+  <div class="bg-void-950/90 border-b border-white/10 text-xs font-mono text-slate-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="mailto:contact@suntrainings.com" class="inline-flex items-center gap-2 hover:text-volt-400 transition-colors">
+        <span class="text-volt-400">✉</span>
+        <span>contact@suntrainings.com</span>
+      </a>
+      <div class="hidden sm:flex items-center gap-3 text-slate-300">
+        <a href="tel:+919642434362" class="hover:text-volt-400 transition-colors">
+          <span class="text-cobalt-400 mr-1">☎</span> +91 9642434362
+        </a>
+        <span class="text-white/20">·</span>
+        <span class="text-slate-400">Ameerpet, Hyderabad, India</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Glass Capsule Header -->
+  <header class="sticky top-3 z-40 px-4 sm:px-6 lg:px-8 pt-3">
+    <div class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-4 shadow-2xl shadow-black/50">
+      <!-- Crisp White Pill for Brand WebP Logo -->
+      <a href="#home" aria-label="Sun Trainings home" class="inline-flex items-center bg-white px-3 py-1.5 rounded-xl shadow-md hover:scale-[1.02] transition-transform shrink-0">
+        <img
+          class="w-40 sm:w-48 h-auto object-contain block"
+          src="data:image/webp;base64,UklGRkAdAABXRUJQVlA4WAoAAAAgAAAAqAEAcAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggUhsAAHBnAJ0BKqkBcQA+MRiKQ6IhoRKLFTAgAwSyN34+TPL0ypV9g/GbuyqtdM/n37DfkJ8r1Wfq/9Y/Qn9x/Zv5VdmHVXle+Q/ov+G/qv7vf4r3z/4P+o+4f8p/7H3AP4l/Ef7v/SP8z/wv7/////v9VXqE/rn+79QH8w/p/+7/uPux/3H/P/6r3O/23+zf8X/Ef6T5A/6v/fv+T62nsH/43/U+wF/P/7p/2fZt/2f/w/0nwW/tB/6/9d+//0E/zn++f8j8+PkA/+/ta/wD/u9Zv1Z/xPbR/hfyj8+/HF6m9mP3U99PHfaN/JvuL+W/uH7Xf2z9vvvJ/Qf7Twh+UH+F6hH45/I/7x+TX5j8mwAH86/qv+X/LD/D/uR9Vn2nnf4gH6of5j8j/3/977xCfS/YG/nH9z/433S/Kd/zf638uvdt9Q/83/NfvB/g/sN/mX9j/z/97/d3/B//X//+VP0g/2vVXmUvUKPzRdag1FKZ7fuOoEfbR3vgOCVCbK73ebPSR1vmZI63zMkdaBhZxn279AzbTYyrweRvtBbLGsZzsDfUMzZvaMI70vFxX55Wq2O1VrUpEvTNCVIKra9zXII4PHWGKdEESKV/KSCll+nHGKCo69JeSpAPHa6q1qUiXp75WpRocubvBuG8z/3eLn9wzEjEIh+2DM+XtR0kn5Qsvv7uzunW13DRagMCnEij+d2uF9ysdvuwZ63M59dqx98tRzN3cqUvcAnuu3R9SW+h6u5IhQYSbLakz4JPSjYRygokkiafoESTo2vHzm6O0aaW/pk7dTHqu3oeuhe2T4frtqU3NKNga4O4nkVzVognpOhapUnkh2R1mpbO9QX93tQriOzxTspIoqBQ+LOQowlfjG5/Y0fb28mT2NoQ/4g6/ffT3cXPaiRwSP2w1qtjbhebYidkRzdnMfLl97eDSC1UQk/YUKWV8lF1wG6CnXJbitdxX8xMFHOHvhp1mXO5RaJdX7lJeGhmlHLpjxqJscPe8wtWql8uuKzMFVg0q7tsFJnaKd86cuEQNyHl48hn+0Ch9uQZQKwH3mSljHORroV+HZD0GWWkUfI/tKoVgLyRr538MzDC1arY7Vg/eyQtWq2O2NnytSIAAP7/5awRMLT2HQHbDVwPQbQCq3vnty1t3+g+S7JboKebvAvHbJqcr7Xti7PNTKAacnJPix65DpRCIvFicePgdQ7Wva2pM7K1BywsjEeiv1tlea8IVvvcWKyE2VqIA+2r4e8FTCN+ihBuQKgjVWjKv70UfcN7V+f/EIfLZCj+wfzrvtbycQ2SyRCWZwEnj0dm1nuuP/+NaasEHORPZvVRxd16f+stK10dOjTsLjZghKHIBmYJRPb9Fxq7kQGHjINJLRY3RZvG1OmVf3XWh7+jIc8zEnwLPM1RmwbiJJWDA6mvii8ftxCyhSryRx21LT5VT63Lt8CBVidCQxe12PkbBtAFpcsvxfQuNFGgyEWAWvqsRY45fIhQFtuQSBJ6b11vZYu0U8dM8+ij1ynarX4ioLA2ni59OAmxRLYoOk22yD5fpTaCq2i6BD3yRmJLXzbDgoKRbtknNW+85Q/hgyXB2k6lwLbdov4ewo+xjl2jwjxUeI6peLRZuFIPRNyGnhYphAETC1bm1/WXMVGNIM3m2jnKsNDtaIXUAlXPcoynChz20h38T1D8pDYYOvJvus6t1nng3dEd2Ap1fOHITIrxfzCceJXnsaSBLFX+McUhIx8oydxaYL9it3a9zF7Tz9L+aPv6QgDPa9ArH4RsYGDba4fDyc0SFhMY6RFan2LGgHdWucHWFl8vzuNgYez1mf+boLzM0SgqEPzygtdTV2x6uystjBa6J4p5ZqH5YepnTULDyWWXMhfZEyxn8iQx/D6noe3aKNVlAOzeSA6n8vn3BTenGcyeScfm2Su6VNhwmHc8KhkOcsBzZON8eEvvPF7vKDepVSWnkTZYgvshMUtM2jP0tGojpNFe+2scRU5+8oa+s8gmBRaT7Za6f9/4m/J0Wv8MHS7xzodu/B/NqjCSCTcukopoj39UooW3mEo7R6ozvyxzu/sJj4HuCM1vdQFHs/SdmeRpFT1E2nRnS6MSqJx17sF2TcWpOIeJTSIea3iw3nGrVhZPH6l24l5uvxSoX22FhH55QlZ+Bote7gttejJBv8TXV6DPBOKkbnaQv+69eG48PIrVmgdw3d6irZcaL1Sfpcuj1Xoay437bTUX8fI1TWdcvxuNCGIKIOX9BzNbKEiCBNVYn5gysxH29eN9ImusY63IYbU/KeEUQNXpFQrr8RZSTVNHLS9jD15z8c0t5Rxpafn23xfOsstnFopFUREJYr0l3KMvyr9AyWc6bcqtXbA6l/oRNO/WcXvITwjjPK+TT+tB+fUbLsuEUnE8l2Nbjb9YJvSGXtoMhYdoD+jcJGhm0Nx31zfP2y+7K5l1LtwotWe3H9vmIaj5LdoeCIlAXN0ki3Qjsw+yX4peVyrDof4F+4nBfj06zAhP78XdvF2d69quSfkFqGD0bEFNBuHY0vJcWWaY59doYBgHF96v1PN8SUS1TBhAYyFmMinVzA2kNwUfGYeVm5DXrSp4oRIT7bO+rfqeHXuLqA41HhTnzZ8sBYlzNwg1DXJ3CZrCuYx1tQTS2nhfZX3+xHKWj2ZuWnQ+5hYca8pef9XqgwRVJUA5Ts1ZAAcq9/i6wcbNWX7tx5cDSHgveziMePNj0PW2oXgl1dJB+b3hqkALGsE3i/TWPp27zwAtP/SBjG8aNeu/BO4c3BExP7TL0N1So8LtfKAVUl2QrSMm9fcY+wGCqlERYacvTk/OaBxBKRi95n9dM8OiQufC4fwaD+9dbnfBYlWorM9BxFRJZzjICC5k39fT3Zaf/9Pb4Uw0Unv0dXRMSTqS0LGXKcSQiRRRJsIym/0vbFqAezvz5sX6gD71QTb8tQh+Qa9GpK9JWzrN/p2x/oCIJgCPavKAwp/2uc1xVnX33xbythr8mykFGrmord/L/hrIU+YDSXrSUZ03StMvnfWXA2LyYlagpoYVtBQvArHWj1waJtXHGG1XWEuzhamU6wvaakx+J2FXJ9nul/Fd7Z3/frTZJlhVyXVUjPUsgt1Hj+KKKwmbVAGqbea1/EGvcd13U57BxwifS5cmNcminu6p7rq1fj20jcvSjAJkxRCsNQxMG8AhIYbxcKzvtPPKsRpmt/2PPkI8+V8f79cyYtQLujvnHLQ3V2NVy6fjxaWnBCsGgU4wCwBpi4eQFQpaE6xIVXALCMIMSfm6/4oC5U9PwLX5slJZAoTHb0p4JCxGfIdjnbNmUB6pwEs4lKFy7z36qFrqAYV/xZJdIPent3fO28PciH/fJLaTO/aFEv+6S8I2dTUD8B/rIFIPCBnfuieQqp/5A2QN3qcXjucZcXDqLGOTdO9AoAGXPEoPcqbQCNbMut/yW6meq06dKhEgRhn+KFL8QU575ktTN/YwZKy3VjHp468oFtqb0trL2BUlFCmgCez1X+zScybcXtkWJ3Kgsd9fY1e0VUfw3OUoFE8tCoDv11XTcBuy/vGTFCmqUXPCuxL38JTwsTmESsBRvFbi3RULHVSXggIjkDSjUv8X0J6huQS7rdC8bLgSz2U4Tx4y58k3CoiJTB6jb9djVwG4wtli9k4qSdiKquPyuaintJblFmGAgVLKZLzoIF7KhlLoEXbSkDayJdepKHTdDkRVCQ87RCU4si1i1icK/jWe8BtrJAqJDGFWxi9Vqcmcf1WK85nkKQEGEcRL9tg7kwPB2vhqajY/UscI70ZmROOgUtsfjOOEmEAEM2wjvL47Ig9OwvneCi2FW234F+QofaLrHP/GeCX4T/JVXuvnaaRhFN9ekM4MUNTzSCzFdxvYwPoq82HR6DXeYJm1h+BLwu9jWt8oFshgnl9SO21fUGViDKKbqu+IQNWZYJ+vp8ikcthwK09BAzpZyJ84fOJGEtmuMPgiPDbickvNlxvop3wkdP5DMfwvBJHhAxb0mium692mPjsFKjdAXGjinYZyU8vTwhVYcahNvZbZeJb+TJSa92ossUCtKr5lSwiSo0FI+SFFd7XZlTKGVJN3fHcfKjRwUFjFO0953P4JwdaOkW/02gMv1vw2wcjH2vGtiSf+lLyOqUDHe4zB1HgR9m5HlGdkEnSFsro+XzAZZrre4vJ+vGk1ZLc9si8Zo3rToy1onoBKLTqSk6KBRh0h6y3Bxst7rJO+xya+r6YV4GWDrtfYW/Jh6/r4bPd9nbzoIIyzRZslyFvzVkZxUYqHVPvCsPuwoxSsxKo38EXEzV/VmrS4zQtuEDQmguDUYh2jT5Kt8MK9xo25cFkEmJpnMfpNh3HdHiV7cHl0cvisPqshDx4CkrFXZYph6xt0xYT5tq7ea8F0vl9YhvLhEE3h47sF/sHcoMELp7SjZGJAnqiZhSCRrRJM5ijQDouaDlOlfyqbFt+T4yYCRGLFnDorOZ2IbpQJ6QMm9CbC6fwRyfRa2En75B9V5AaJ7iAodg4JabdMO5O/hrl4qZ7U1qYJoiStxr3nT6eYRgADIwp9/AiZd8pPr+1ZeuGCxyI0acNFBmjRf/Y64P7MMIYzC4AygpzE5oPkzRYjSvCqzbhcN16Ha2zPl71oCh3rUKdwu/8nuuCsyWKVoE55StOJ3hS6z/2eChggMYN2d75iBtE/Qu906iiN1ONjy5McIGvaFpnkMS6HP9NQwmGlROtiZXCnzr/ra36pzKWSx23lvapyrcvCBkRSrDeMsIv66SwBT9f6AW5MRNnR+azmq0K7wJqWMSIWvOC2auCTKRO/EO6iInMV9T2wdpwESNAqudwRMlMm1lajDH6iPVqOfF5JvS9ftchWRCYnmmhFGplTGbp+rde7vAjKi86cOvR167sMkd4gbhe6r6Gc8pQvuiTaSdK9AZXt8SoFA3VGxenGmiDbeK7qWwhTb/8zk9AxXIIVT1GWZBsk9J+0Rz16uj/6ejpHRHUOGF33Tck5ZoIdOrSV/bJiXVw+TR3PCRG6X62sVevR3NCyBklyVcUEiOTkV6XHqW9iwcsgjf82FvULNvKb1GO5gtjkQOu4o9NaEjkizxXV9xP/NYufMPTLEhoOAEoF5FxJDaRpt8PzTchAnCEHQ/77XdgJVcpcNjUSldODG5FTe1i8elAGi96FfdBGmUvbONFj8ZB2eatFYlNnu1YbLI+BNuq9traU7rXYDE2G2tNYbv7c2kuVvAmgZiQtbanysvC5qOPvzSDSyAH62ENHxgyGy0y0CBrMlxfDfLfc83qs7Dx0QWup+Eoopcvi0C2NlTMorPWoC74N9u0vm54ohvPwcVysPqBTl0adqIlK6zMCliGfgHNebhx7LMDajXZQeKmclx2JMEnm6KdmfEbktlPn0AdoJ58ZpVe8yg20vVQyjXHfprVyvAQl5boFQ0K9EQfI1s80c72O5tx3/senFkmeQMTfUrk2rDRnqPwa6/T/hdI8oPvKWIjki1b0vgJ9tyMML67C6fXdgYg+zNOHER70+hEZMrw5TP5+ZkZuTCi8QEkizfeymKtJyO/WsGhNCFy0DErj+/eqgvu38VmEhehxh0tilp+Y/at+SxpjFd5AvfyZ1m/qzKdUvpWq1qaVjz9J8ggXsbjhc5w0AVl2DF9NK+yM18wKvPPjWyvwigpwAiqAfemP5hYVP7b94P520mb87dYAfRj//xQ8WaI7AFBAR6jQbNUTL3XVYic9asKP3IdUO8c+GZ0r+v+7nZYEI3lkUXcOo9eLTzGjFN72cUEd2Z4swlO1jgBMlCISF8f/oMpxWdUyUxQqdeVTbd6/CG/3ZY/AO2S7SpzgYDydFmzGiht0s/FikWC6ARcmxb1vd7sI1RQwARe8i9tcKdb5/VP6W9kldqQX0Rwanlp6RshiwzgrI+pYlBnjG+M+RSljw2wPZe/gC7Zh9yj0X6iaagSZJxt8uYYb6cDryZ0mlfxJdM+j6c2bT/ntwBXha5PQ9MQU1/U5STKFc7JEfkZR0Xy3DrQ1feE3PgrZ1ZcQRDdHUBTZRAkc0iwIAeMmvYgHfgWzLPcgD8xQ4XirteNBrwG5jXQqdGbKdsOgfaPCDJg4LqlM5CFP9tmFpCvTsdxjxruW9alOVa8A0VoGOJGe8cVQUyQVNHyGHPUQsn+38wTnrVRryw1QM7nOebGgw5ObI6hZRna0eZ25gxdkg2ql8aeoBojYzf5y70taI5iMOTKaVDFoV3ErDgxbO/y+Ttpjham487D3YN/Zeh5rAraD7yvhqqzlvWWjBky4TiSWQxcMtQ6Yh+RbiRDA+38mcJpGe8iB13WkZceX64ZT5hp2o6nhwl9izlz3g02tuaTUpZUo+JV7ulQYUNbiPqV1YM0ED8WsubpYsXys+NeSYSnwYnA3QYY7SkymOcUfuvb4BSaHJL339ZW/klAgn/zQP9OSv15siQt5splpc7KXWhUuuO/vEE7xgC4aUu2+g+VPL+J+y34beDtu/X2xxTe/Vo7IiuEtGU9trqDLP1+F0MHQ2ERf8RPlrvDa6lFGVykxAlW5bqytHdDVL3G7UcxvAJOiDPddqnu1BT8QFlb62FzmzrycO9+CqmPJHQZGvnrEfmgTZpgaKL60TflF33qR7yoRNcVXAX87IJA4pN8cjDslLzF8P6IqnOaNjZyO53noM7EdJtcU38pHzhfzrWAkH66IIZh40YvzuMPaq0zJheNCek8leWmiJ1mT9FePkfkV1IgSUlMO/PcUWSBXO97gwFPRKLtmF1fVZmOF9w9YwrPy8d8WkAjMWj/R9TprRHcR5vdNRvxZEpU5fAQwbIq5wk665sUGoWGyPIMi+fOW4XvWH4pY3AbBMoEa3OkD484e4sgvCZMnATHpw94wA7fkTof78wEgMzRx/tlKpiLW9fTfVnEKnujkNz4pBbtJI5DEML62Ek12E2CfntLP/oZjjU5RD8rXBKbHtBqUaOAAT+OhM0U+4X+LfFXa7u3rHr97MgKA3Izh2FPIoOZ5okfDTsChBfQJ11PHwWfHSS/4kBPoNPngHPbwBLE/pjAFO+SSsdm0ReyEcv7vDvG+K31JBqLW1ul91qhdIgKEbLyzFMrp0J6v5t4fnLVR2oMSES24Qno7QQokHJK5ZbF0GE+ZNxNebH0nrFsrlYPynZ8SMmQf/ve19ByEohpKa6+SD7Vat/fYf3ZLA75X4xsWJbKBasVfEa83mXA/UA5vABkTBYdPKEpZgLedWMsLGXg0TiddouyjfEpCj0qYDN30gG1ADG9rFoz1HsVMwtulYCsPwuX8e3icIio0apJRvX2H/xMR8ROlyxCTYoMM/JjkQeKJG1GPHykA2pVcJwixmXYj+d/X+Pp5AJ4D8dte6XMbYfUQM4f7fBYGAYfHTeCI3UsR7ThkZLyUUnwuCM3Z0qAMWBHFCcLRRpllMuLhbqWp6nzUYvXH72PRmplRQcnb/ohrId3WRQUWZy3WKO98XdLNxuxk8SNeQ0RlAQLl7GB3yudUApyPK63LQxuiHf2aGoe64tqx0/1E+XGAMqLk1Pp5VZsDl0F2VqmTyhK4rEWuN3nnoCQKiPp9vy1RePRtGMOfymZsPsQzxo24fDanx+veuuVXNzVosR4bxZnNgvgPgif6uuxUbTsDS7//KVOmGso0Hh7h8BQtef7y+l5Sh7Gfy8guFGlAV4cWLZKtBzuxj2OmXdTH0ySATWFL0SisEiETXcFqU+xk6Wq0k+6rkHpKDM0HRq1dIx/779+QCdv3MZ1bzFac8NW5BbxQhZ5GLEMa1h+xBwO6AADklMN/uJGjQqXgyc+73Zy8ixAZzafx7cmMw0e7BNa3zQb/4hggcaQlpjmKgyTDmJsC320B0r3VtSqifOJsav/4MLTenx2P/NnI7WlAG/dnz8pXH/rpjZxyXDuvlRQb7IQM/pXtiSDqNGOMmeN29Ub31QxFVfXtaUJYMiEzTV6d/GaVBLjQ81Wwm8LtRKDySeqCHFIFyAZBkf3BXQ392CkI2pkvkhL2NYxXYUqaTRtXMzguJRw6vchRtlJyvvPvl781nSOfXYuo0aKL+g4UxLQ+Lo/3wHox1njv1QyFmVxXb4GECZPcs/NWMDq1gYa61h9ZdN2B4nQRNnP2swMDbohoeaM1q7l+1+aREeElE/9UsR3YJoc26JckawO4VgwvpgXO/uKTTMGkgSk15nsq29dK//8uNNyAm9CiEyqkvpPd7lJOSh6jPVXlAVIbX9A/4/tVVg0N3lMQKfXUiFBQox/pk+SVxNOtD2Vz2vdF/+KiWet+PQ1nI+LFI7ivmdBEOLKk2XV5uHoXHbjy4w1Yht6eNn+K1E6OgLEFXDIQGSui1tJbjAsazdkWSAMLYneSx9Eu4A+rVvtTgzuMTdV0RHoIDGEHf9Dir9zIyAA2xkz/f5WA7E4H5t/0g+8fsQX2TM8yTg+TlN8ciU7pIFYVful2R+2mZlIe+W/YWZDlxz8A3ZuO7wEoNDz72qQDMQR/QaaEUDOD6XyeEu/MedSNFGC91Vj+g8gpezn8T4FanvUSGY0gjEFUEMyxqsFvxWlFuhknQpNmW14iP9Qn88hkxvu4I7TvU1nidCMSl7a9zZejXejlaHXwOyrzDKRHczW1Cd/fk815Cpdbh3ZRT/6sNyA/RKrcQGQNstAFyJcAe6d1looEcM//xbXmmB0Y2G8HP/h0y4FRWOH+ImYmyTGMDpi00Tp6LwAmQztEqtzcCafXFX/zu7dtRrhTdp/1WSb0L6qZLMGDAN+ZW78Bqs+TzYToe9zVIqtgCM9Dadrz37pLB6bo712XgKrCz1tjA7GpHmuSh9tIMUKwNR7E1kkdVxd1l8CmBvMNuFXVHkF9j+XvQoNPuyjzKxYpiNBaS39PTIZzc2GEdIc+94kxjJPXl3CT3hSsLxeWatRjR3xcuYGrWc9O9+N/tVDQ9Rpzr3dSTZgZOJEYNrkzDnd54wUw148OHYDtBzDDifz56YAPC2Wj97e/E+TgbjQwStQUVGVvveZ7tkp5jseZiLq3NhDg5t8NfxhfqFM57Q0E73dLvbmrFeFOrjCCRiATSik93WakyAVnQrFRQQa7AU3rCElr2qrtcuIedbgW8zHjpmnBZfgGkilorTw+yiOKI3eXPUQ7GmouYQcaoJPnNS9QANPH/0df0uC/VaQYu0jVnPxQGHCs5yeMCYP70g9SU/abxjW+iSatoVkNpAb4uo8xS7eUBBeHhV8CCWz9uDqn5nbFvSjlXTxw+E0e8+H4/QFo//+3wEBcNIHYvro1qDma8c0sQjVbJRXy+fQ0Cxs2eXzVQeGcXGdJ2Bh5S7RsAGHOpAAAAAAAAAAAAAA="
+          alt="SUN TRAININGS — Online IT Trainings"
+        />
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#home" class="hover:text-volt-400 transition-colors">Home</a>
+        <a href="#courses" class="hover:text-volt-400 transition-colors">Courses</a>
+        <a href="#why" class="hover:text-volt-400 transition-colors">Why Sun Trainings</a>
+        <a href="#services" class="hover:text-volt-400 transition-colors">Services</a>
+        <a href="#contact" class="hover:text-volt-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Button + Mobile Menu Trigger -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          data-open-enquiry="General Training Enquiry"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-volt-400 text-void-950 font-display font-bold text-xs tracking-wide shadow-lg shadow-volt-400/20 hover:bg-volt-300 hover:-translate-y-0.5 transition-all cursor-pointer"
+        >
+          <span>Enquire now</span>
+          <span>↗</span>
+        </button>
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open menu"
+          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/15 text-white hover:bg-white/10 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-7xl mx-auto mt-2 glass-panel rounded-2xl p-5 space-y-3">
+      <a href="#home" class="mobile-link block py-2 text-slate-200 hover:text-volt-400 font-medium">Home</a>
+      <a href="#courses" class="mobile-link block py-2 text-slate-200 hover:text-volt-400 font-medium">Courses</a>
+      <a href="#why" class="mobile-link block py-2 text-slate-200 hover:text-volt-400 font-medium">Why Sun Trainings</a>
+      <a href="#services" class="mobile-link block py-2 text-slate-200 hover:text-volt-400 font-medium">Services</a>
+      <a href="#contact" class="mobile-link block py-2 text-slate-200 hover:text-volt-400 font-medium">Contact</a>
+      <button
+        type="button"
+        data-open-enquiry="General Training Enquiry"
+        class="w-full mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-volt-400 text-void-950 font-display font-bold text-sm"
+      >
+        Enquire now ↗
+      </button>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Futuristic Cyber-Cobalt Hero Section -->
+    <section class="relative bg-dot-matrix pt-12 pb-20 lg:pt-20 lg:pb-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Stage Copy -->
+          <div class="lg:col-span-6 reveal">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cobalt-500/10 border border-cobalt-400/30 text-volt-400 font-mono text-xs font-semibold tracking-wider uppercase">
+              <span class="w-2 h-2 rounded-full bg-volt-400 animate-pulse"></span>
+              <span>YOUR NEXT SKILL STARTS HERE</span>
+            </div>
+
+            <h1 class="mt-6 font-display font-bold text-5xl sm:text-6xl lg:text-[68px] tracking-tight leading-[1.03] text-white">
+              Build skills.<br />
+              Shape your <span class="text-volt-gradient">future.</span>
+            </h1>
+
+            <p class="mt-6 text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+              Learn in-demand technologies with practical, career-focused training. From live online classes to hands-on project guidance, take the next step with Sun Trainings.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#courses"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-cobalt-600 hover:bg-cobalt-500 text-white font-display font-bold text-sm shadow-xl shadow-cobalt-600/30 hover:-translate-y-0.5 transition-all"
+              >
+                <span>Explore courses</span>
+                <span class="text-volt-400">→</span>
+              </a>
+              <button
+                type="button"
+                data-open-enquiry="Advisor Consultation"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl glass-panel hover:border-volt-400/50 text-white font-display font-semibold text-sm transition-all cursor-pointer"
+              >
+                <span>Talk to an advisor</span>
+                <span class="text-volt-400">↗</span>
+              </button>
+            </div>
+
+            <!-- Trust & Mentorship Indicator -->
+            <div class="mt-10 pt-7 border-t border-white/10 flex flex-wrap items-center gap-4">
+              <div class="flex -space-x-2.5">
+                <span class="w-9 h-9 rounded-full border-2 border-void-950 bg-gradient-to-br from-volt-400 to-emerald-500 text-void-950 font-mono font-bold text-xs flex items-center justify-center">01</span>
+                <span class="w-9 h-9 rounded-full border-2 border-void-950 bg-gradient-to-br from-cobalt-400 to-indigo-500 text-white font-mono font-bold text-xs flex items-center justify-center">02</span>
+                <span class="w-9 h-9 rounded-full border-2 border-void-950 bg-gradient-to-br from-coral-400 to-amber-500 text-void-950 font-mono font-bold text-xs flex items-center justify-center">03</span>
+              </div>
+              <div class="text-xs sm:text-sm">
+                <p class="font-bold text-white">Learn with expert trainers</p>
+                <p class="text-slate-400">Practical learning. Real-world skills.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Cyber-Frame Visual Stage -->
+          <div class="lg:col-span-6 reveal">
+            <div class="relative mx-auto max-w-lg lg:max-w-none">
+              <!-- Outer Neon Glow Halo -->
+              <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-cobalt-500/40 via-volt-400/25 to-coral-500/35 blur-xl opacity-75 pointer-events-none"></div>
+
+              <div class="relative rounded-3xl glass-panel p-3 sm:p-4 shadow-2xl">
+                <!-- Window Header Bar -->
+                <div class="flex items-center justify-between px-3 pb-3 border-b border-white/10 text-[11px] font-mono text-slate-400">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-coral-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-volt-400"></span>
+                    <span class="ml-2 text-slate-300">suntrainings.live // session</span>
+                  </div>
+                  <span class="text-volt-400">● LIVE STREAM</span>
+                </div>
+
+                <!-- Hero Photo -->
+                <div class="relative mt-3 rounded-2xl overflow-hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1100&q=85"
+                    onerror="this.src='https://placehold.co/900x620/0E1529/BEF264?text=Sun+Trainings+Live+Studio'"
+                    alt="IT instructor guiding a student during a hands-on coding lesson"
+                    class="w-full h-[320px] sm:h-[395px] object-cover"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-void-950/80 via-transparent to-void-950/20"></div>
+
+                  <!-- Interactive Play Button -->
+                  <button
+                    type="button"
+                    id="previewDemoBtn"
+                    aria-label="Preview live class experience"
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-volt-400 text-void-950 flex items-center justify-center text-xl font-bold shadow-2xl shadow-volt-400/40 hover:scale-110 transition-transform cursor-pointer"
+                  >
+                    <span class="ml-0.5">▶</span>
+                  </button>
+                </div>
+
+                <!-- Floating HUD Card 1 -->
+                <div class="hud-float-1 hidden sm:flex items-center gap-3 absolute -left-6 top-16 glass-panel rounded-2xl px-4 py-3 shadow-2xl border-cobalt-400/30">
+                  <div class="w-10 h-10 rounded-xl bg-cobalt-500/20 border border-cobalt-400/40 text-volt-400 flex items-center justify-center font-bold">
+                    ✧
+                  </div>
+                  <div>
+                    <p class="font-display font-bold text-white text-base leading-tight">Learn live</p>
+                    <p class="text-xs text-slate-400">Interactive online classes</p>
+                  </div>
+                </div>
+
+                <!-- Floating HUD Card 2 -->
+                <div class="hud-float-2 hidden sm:block absolute -right-4 -bottom-5 bg-volt-400 text-void-950 rounded-2xl px-5 py-3.5 shadow-2xl shadow-volt-400/25">
+                  <p class="font-display font-bold text-2xl leading-none">24/7</p>
+                  <p class="text-xs font-semibold text-void-900 mt-1">Learning support</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Horizontal Glass Metric Dock -->
+        <div class="mt-16 glass-panel rounded-2xl p-6 sm:p-8 reveal">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-white/10">
+            <div class="lg:px-6 text-center">
+              <p class="font-display font-bold text-2xl sm:text-3xl text-volt-400">Live</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Online instructor-led classes</p>
+            </div>
+            <div class="lg:px-6 text-center">
+              <p class="font-display font-bold text-2xl sm:text-3xl text-white">Real-world</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Scenario-based learning</p>
+            </div>
+            <div class="lg:px-6 text-center">
+              <p class="font-display font-bold text-2xl sm:text-3xl text-cobalt-400">24/7</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Online support</p>
+            </div>
+            <div class="lg:px-6 text-center">
+              <p class="font-display font-bold text-2xl sm:text-3xl text-coral-400">Career-led</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Skills for evolving roles</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section with Interactive Track Filter -->
+    <section id="courses" class="py-20 lg:py-28 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-volt-400">
+              // Explore our learning paths
+            </p>
+            <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-[1.12]">
+              Find the skills that move you forward
+            </h2>
+            <p class="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+              Explore popular technology courses designed to help you build practical knowledge and stay ready for what's next.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter Pills -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter courses by category">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-volt-400 text-void-950 shadow-lg shadow-volt-400/20 transition-all cursor-pointer">
+              All Paths (6)
+            </button>
+            <button type="button" data-filter="data" class="filter-btn px-4 py-2.5 rounded-xl font-mono text-xs font-medium glass-panel text-slate-300 hover:text-white transition-all cursor-pointer">
+              Data &amp; AI
+            </button>
+            <button type="button" data-filter="cloud" class="filter-btn px-4 py-2.5 rounded-xl font-mono text-xs font-medium glass-panel text-slate-300 hover:text-white transition-all cursor-pointer">
+              Cloud &amp; DevOps
+            </button>
+            <button type="button" data-filter="code" class="filter-btn px-4 py-2.5 rounded-xl font-mono text-xs font-medium glass-panel text-slate-300 hover:text-white transition-all cursor-pointer">
+              Programming
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Course Cards Grid -->
+        <div id="courseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 1. Data Science -->
+          <article data-category="data" class="course-card glass-card reveal group rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/900x500/0E1529/BEF264?text=Data+Science'"
+                alt="Data science analytics dashboard and charts"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-void-900 via-void-900/20 to-transparent"></div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-void-950/85 backdrop-blur-md border border-volt-400/40 text-volt-400 font-mono text-[10px] font-bold tracking-wider uppercase">
+                POPULAR
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-volt-400 transition-colors">
+                  Data Science
+                </h3>
+                <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                  Build analytical skills and learn to turn data into meaningful insights.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-slate-400">
+                <span>Analytics · Data</span>
+                <button
+                  type="button"
+                  data-open-enquiry="Data Science"
+                  class="inline-flex items-center gap-1.5 text-volt-400 font-bold hover:underline cursor-pointer"
+                >
+                  <span>Enquire</span>
+                  <span class="text-base transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Big Data & Hadoop -->
+          <article data-category="data" class="course-card glass-card reveal group rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/900x500/0E1529/60A5FA?text=Big+Data+%26+Hadoop'"
+                alt="Server racks representing big data infrastructure"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-void-900 via-void-900/20 to-transparent"></div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-void-950/85 backdrop-blur-md border border-cobalt-400/40 text-cobalt-400 font-mono text-[10px] font-bold tracking-wider uppercase">
+                TRENDING
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-volt-400 transition-colors">
+                  Big Data &amp; Hadoop
+                </h3>
+                <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                  Understand big data technologies and distributed data processing.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-slate-400">
+                <span>Big Data · Hadoop</span>
+                <button
+                  type="button"
+                  data-open-enquiry="Big Data & Hadoop"
+                  class="inline-flex items-center gap-1.5 text-volt-400 font-bold hover:underline cursor-pointer"
+                >
+                  <span>Enquire</span>
+                  <span class="text-base transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. AWS & Cloud -->
+          <article data-category="cloud" class="course-card glass-card reveal group rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/900x500/0E1529/BEF264?text=AWS+%26+Cloud'"
+                alt="Cloud computing and connected global network"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-void-900 via-void-900/20 to-transparent"></div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-void-950/85 backdrop-blur-md border border-coral-400/40 text-coral-400 font-mono text-[10px] font-bold tracking-wider uppercase">
+                IN DEMAND
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-volt-400 transition-colors">
+                  AWS &amp; Cloud
+                </h3>
+                <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                  Learn cloud fundamentals and modern infrastructure concepts.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-slate-400">
+                <span>Cloud · AWS</span>
+                <button
+                  type="button"
+                  data-open-enquiry="AWS & Cloud"
+                  class="inline-flex items-center gap-1.5 text-volt-400 font-bold hover:underline cursor-pointer"
+                >
+                  <span>Enquire</span>
+                  <span class="text-base transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. DevOps -->
+          <article data-category="cloud" class="course-card glass-card reveal group rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/900x500/0E1529/60A5FA?text=DevOps'"
+                alt="Technology hardware and engineering components"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-void-900 via-void-900/20 to-transparent"></div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-void-950/85 backdrop-blur-md border border-volt-400/40 text-volt-400 font-mono text-[10px] font-bold tracking-wider uppercase">
+                CAREER SKILL
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-volt-400 transition-colors">
+                  DevOps
+                </h3>
+                <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                  Explore workflows and tools that connect development and operations.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-slate-400">
+                <span>Automation · DevOps</span>
+                <button
+                  type="button"
+                  data-open-enquiry="DevOps"
+                  class="inline-flex items-center gap-1.5 text-volt-400 font-bold hover:underline cursor-pointer"
+                >
+                  <span>Enquire</span>
+                  <span class="text-base transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Tableau -->
+          <article data-category="data" class="course-card glass-card reveal group rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/900x500/0E1529/BEF264?text=Tableau'"
+                alt="Business intelligence charts on a laptop"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-void-900 via-void-900/20 to-transparent"></div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-void-950/85 backdrop-blur-md border border-cobalt-400/40 text-cobalt-400 font-mono text-[10px] font-bold tracking-wider uppercase">
+                POPULAR
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-volt-400 transition-colors">
+                  Tableau
+                </h3>
+                <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                  Develop data visualization skills and communicate insights clearly.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-slate-400">
+                <span>BI · Visualization</span>
+                <button
+                  type="button"
+                  data-open-enquiry="Tableau"
+                  class="inline-flex items-center gap-1.5 text-volt-400 font-bold hover:underline cursor-pointer"
+                >
+                  <span>Enquire</span>
+                  <span class="text-base transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Python & Java -->
+          <article data-category="code" class="course-card glass-card reveal group rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/900x500/0E1529/FB7185?text=Python+%26+Java'"
+                alt="Programming code on a computer screen"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-void-900 via-void-900/20 to-transparent"></div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-void-950/85 backdrop-blur-md border border-coral-400/40 text-coral-400 font-mono text-[10px] font-bold tracking-wider uppercase">
+                FOUNDATION
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-volt-400 transition-colors">
+                  Python &amp; Java
+                </h3>
+                <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                  Strengthen programming fundamentals with structured learning.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-slate-400">
+                <span>Programming · Coding</span>
+                <button
+                  type="button"
+                  data-open-enquiry="Python & Java"
+                  class="inline-flex items-center gap-1.5 text-volt-400 font-bold hover:underline cursor-pointer"
+                >
+                  <span>Enquire</span>
+                  <span class="text-base transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-12 text-center reveal">
+          <button
+            type="button"
+            data-open-enquiry="All Courses Catalogue"
+            class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl glass-panel hover:border-volt-400/50 text-white font-display font-bold text-sm transition-all cursor-pointer"
+          >
+            <span>Ask about all courses</span>
+            <span class="text-volt-400">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Sun Trainings: Split-Screen Sticky Showcase -->
+    <section id="why" class="py-20 lg:py-28 bg-void-900/75 border-y border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          <!-- Left Sticky Visual & Intro -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+            <p class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-cobalt-400">
+              // The Sun Trainings difference
+            </p>
+            <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-[1.12]">
+              More than lessons.<br />A path to confidence.
+            </h2>
+            <p class="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+              Our learning approach combines knowledgeable faculty, flexible formats and practical guidance to help learners understand technology beyond theory.
+            </p>
+
+            <div class="mt-8 relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+                onerror="this.src='https://placehold.co/900x600/0E1529/60A5FA?text=The+Sun+Trainings+Difference'"
+                alt="Professional team collaborating during a training session"
+                class="w-full h-72 sm:h-80 object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-void-950/90 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono">
+                <span class="text-volt-400 font-bold">PRACTICAL_APPROACH.SH</span>
+                <span class="text-slate-300">Ameerpet · Hyderabad</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 6 Numbered Architectural Feature Modules -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 reveal">
+            <!-- Feature 01 -->
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs font-bold text-volt-400 bg-volt-400/10 border border-volt-400/30 px-2.5 py-1 rounded-md">01</span>
+                <span class="text-volt-400 font-bold">✓</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Live online classes</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed">Learn interactively with trainers.</p>
+            </div>
+
+            <!-- Feature 02 -->
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs font-bold text-cobalt-400 bg-cobalt-500/10 border border-cobalt-400/30 px-2.5 py-1 rounded-md">02</span>
+                <span class="text-cobalt-400 font-bold">✓</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Recorded learning</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed">Revisit sessions at your pace.</p>
+            </div>
+
+            <!-- Feature 03 -->
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs font-bold text-coral-400 bg-coral-500/10 border border-coral-400/30 px-2.5 py-1 rounded-md">03</span>
+                <span class="text-coral-400 font-bold">✓</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Qualified trainers</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed">Learn from industry-aware faculty.</p>
+            </div>
+
+            <!-- Feature 04 -->
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs font-bold text-volt-400 bg-volt-400/10 border border-volt-400/30 px-2.5 py-1 rounded-md">04</span>
+                <span class="text-volt-400 font-bold">✓</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Project support</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed">Get guidance with real scenarios.</p>
+            </div>
+
+            <!-- Feature 05 -->
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs font-bold text-cobalt-400 bg-cobalt-500/10 border border-cobalt-400/30 px-2.5 py-1 rounded-md">05</span>
+                <span class="text-cobalt-400 font-bold">✓</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Latest courses</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed">Explore relevant technology topics.</p>
+            </div>
+
+            <!-- Feature 06 -->
+            <div class="glass-card rounded-2xl p-6 border-volt-400/30">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs font-bold text-void-950 bg-volt-400 px-2.5 py-1 rounded-md">06</span>
+                <span class="text-volt-400 font-bold">✓</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">24/7 support</h3>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">Help when you need it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Matrix Section -->
+    <section id="services" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-volt-400">
+            // How we help you grow
+          </p>
+          <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white">
+            Learning that fits your goals
+          </h2>
+          <p class="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+            Flexible training and technology support for individuals, teams and organizations.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Service 1 -->
+          <div class="glass-card reveal rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-cobalt-500/15 border border-cobalt-400/30 flex items-center justify-center text-2xl mb-6">
+                💻
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Online Training</h3>
+              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                Instructor-led online learning across a wide range of IT technologies.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 font-mono text-[11px] text-cobalt-400">
+              LIVE // INSTRUCTOR-LED
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="glass-card reveal rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-volt-400/15 border border-volt-400/30 flex items-center justify-center text-2xl mb-6">
+                🏢
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Corporate Training</h3>
+              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                Training programs to help teams strengthen their technology capabilities.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 font-mono text-[11px] text-volt-400">
+              ENTERPRISE // TEAMS
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="glass-card reveal rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-coral-500/15 border border-coral-400/30 flex items-center justify-center text-2xl mb-6">
+                🧩
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Consulting Services</h3>
+              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                Business process and technology guidance to support your goals.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 font-mono text-[11px] text-coral-400">
+              STRATEGY // ADVISORY
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="glass-card reveal rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-2xl mb-6">
+                ▶
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Recorded Videos</h3>
+              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                Flexible recorded sessions to revisit concepts and learn at your pace.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 font-mono text-[11px] text-amber-300">
+              ON-DEMAND // SELF-PACED
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- High-Impact Neon Gradient & Dark-Glass CTA Banner -->
+    <section id="contact" class="pb-20 lg:pb-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative rounded-3xl p-[1px] bg-gradient-to-r from-cobalt-500 via-volt-400 to-coral-500 shadow-2xl shadow-cobalt-500/20">
+          <div class="rounded-3xl bg-void-900/95 backdrop-blur-xl p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+            <div class="pointer-events-none absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-cobalt-500/15 blur-3xl"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div class="max-w-2xl">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-volt-400">
+                  // START YOUR JOURNEY
+                </span>
+                <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+                  Ready to take your next step?
+                </h2>
+                <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                  Tell us what you want to learn. We'll help you find a course that fits.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 shrink-0">
+                <a
+                  href="mailto:contact@suntrainings.com?subject=Training%20Enquiry"
+                  class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-volt-400 hover:bg-volt-300 text-void-950 font-display font-bold text-sm shadow-xl shadow-volt-400/25 hover:-translate-y-0.5 transition-all"
+                >
+                  <span>Start a conversation</span>
+                  <span>↗</span>
+                </a>
+                <button
+                  type="button"
+                  data-open-enquiry="Course Enquiry"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl glass-panel hover:border-white/30 text-white font-display font-semibold text-sm transition-colors cursor-pointer"
+                >
+                  <span>Quick enquiry</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cyber-Studio Footer -->
+  <footer class="bg-void-950 border-t border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-5">
+          <a href="#home" aria-label="Sun Trainings home" class="inline-flex items-center bg-white px-3 py-1.5 rounded-xl">
+            <img
+              class="w-48 h-auto object-contain block"
+              src="data:image/webp;base64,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"
+              alt="SUN TRAININGS — Online IT Trainings"
+            />
+          </a>
+          <p class="mt-5 text-slate-400 text-sm leading-relaxed max-w-sm">
+            Practical technology training to help learners and teams build skills for a changing world.
+          </p>
+        </div>
+
+        <!-- Explore Column -->
+        <div class="lg:col-span-2">
+          <h4 class="font-display font-bold text-sm text-white tracking-wide mb-4">Explore</h4>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-400">
+            <li><a href="#courses" class="hover:text-volt-400 transition-colors">Popular courses</a></li>
+            <li><a href="#why" class="hover:text-volt-400 transition-colors">Why Sun Trainings</a></li>
+            <li><a href="#services" class="hover:text-volt-400 transition-colors">Our services</a></li>
+          </ul>
+        </div>
+
+        <!-- Learning Column -->
+        <div class="lg:col-span-2">
+          <h4 class="font-display font-bold text-sm text-white tracking-wide mb-4">Learning</h4>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-400">
+            <li><a href="#courses" class="hover:text-volt-400 transition-colors">Data Science</a></li>
+            <li><a href="#courses" class="hover:text-volt-400 transition-colors">Big Data &amp; Hadoop</a></li>
+            <li><a href="#courses" class="hover:text-volt-400 transition-colors">AWS &amp; Cloud</a></li>
+            <li><a href="#courses" class="hover:text-volt-400 transition-colors">DevOps</a></li>
+          </ul>
+        </div>
+
+        <!-- Get in touch Column -->
+        <div class="lg:col-span-3">
+          <h4 class="font-display font-bold text-sm text-white tracking-wide mb-4">Get in touch</h4>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-400">
+            <li>
+              <a href="tel:+919642434362" class="hover:text-volt-400 transition-colors">
+                <span class="text-volt-400 mr-2">☎</span> +91 9642434362
+              </a>
+            </li>
+            <li>
+              <a href="mailto:contact@suntrainings.com" class="hover:text-volt-400 transition-colors">
+                <span class="text-cobalt-400 mr-2">✉</span> contact@suntrainings.com
+              </a>
+            </li>
+            <li class="flex items-start">
+              <span class="text-coral-400 mr-2">⌖</span>
+              <span>Ameerpet, Hyderabad, India.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright Strip -->
+      <div class="pt-7 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-slate-500">
+        <span>© Sun Trainings. All rights reserved.</span>
+        <span>Designed for learning. Built for what's next.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Enquiry Modal -->
+  <div id="enquiryModal" class="hidden fixed inset-0 z-50 bg-void-950/85 backdrop-blur-md p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-cobalt-400/30 relative">
+      <button
+        type="button"
+        id="closeModalBtn"
+        aria-label="Close modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm font-bold cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-volt-400">// SUN TRAININGS ADVISOR</span>
+      <h3 id="modalTitle" class="mt-1 font-display font-bold text-2xl text-white">Start a conversation</h3>
+      <p id="modalSubtitle" class="mt-1.5 text-xs sm:text-sm text-slate-400">
+        Tell us what you want to learn. We'll help you find a course that fits.
+      </p>
+
+      <form id="enquiryForm" class="mt-6 space-y-4">
+        <div>
+          <label for="selectedTrack" class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-1.5">Course / Service</label>
+          <select id="selectedTrack" class="w-full px-4 py-3 rounded-xl bg-void-950 border border-white/15 text-sm text-white font-medium focus:outline-none focus:border-volt-400">
+            <option value="General Training Enquiry">General Training Enquiry</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Big Data & Hadoop">Big Data &amp; Hadoop</option>
+            <option value="AWS & Cloud">AWS &amp; Cloud</option>
+            <option value="DevOps">DevOps</option>
+            <option value="Tableau">Tableau</option>
+            <option value="Python & Java">Python &amp; Java</option>
+            <option value="Online Training">Online Training</option>
+            <option value="Corporate Training">Corporate Training</option>
+            <option value="Consulting Services">Consulting Services</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="learnerName" class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-1.5">Your Name</label>
+            <input id="learnerName" type="text" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-void-950 border border-white/15 text-sm text-white focus:outline-none focus:border-volt-400" />
+          </div>
+          <div>
+            <label for="learnerPhone" class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-1.5">Phone Number</label>
+            <input id="learnerPhone" type="tel" placeholder="+91 9642434362" class="w-full px-4 py-3 rounded-xl bg-void-950 border border-white/15 text-sm text-white focus:outline-none focus:border-volt-400" />
+          </div>
+        </div>
+
+        <div>
+          <label for="learnerGoal" class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-1.5">What do you want to learn?</label>
+          <textarea id="learnerGoal" rows="3" placeholder="Share your preferred schedule or goals..." class="w-full px-4 py-3 rounded-xl bg-void-950 border border-white/15 text-sm text-white focus:outline-none focus:border-volt-400"></textarea>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <a href="tel:+919642434362" class="font-mono text-xs text-slate-400 hover:text-volt-400">
+            Call: +91 9642434362
+          </a>
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-volt-400 hover:bg-volt-300 text-void-950 font-display font-bold text-xs tracking-wide transition-colors cursor-pointer"
+          >
+            <span>Send Enquiry</span>
+            <span>↗</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // Interactive Course Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const courseCards = document.querySelectorAll('.course-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-volt-400', 'text-void-950', 'font-bold', 'shadow-lg', 'shadow-volt-400/20');
+          b.classList.add('glass-panel', 'text-slate-300', 'font-medium');
+        });
+        btn.classList.remove('glass-panel', 'text-slate-300', 'font-medium');
+        btn.classList.add('bg-volt-400', 'text-void-950', 'font-bold', 'shadow-lg', 'shadow-volt-400/20');
+
+        courseCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden-card');
+            card.classList.add('visible');
+          } else {
+            card.classList.add('hidden-card');
+          }
+        });
+      });
+    });
+
+    // Modal Logic
+    const enquiryModal = document.getElementById('enquiryModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const selectedTrack = document.getElementById('selectedTrack');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const enquiryForm = document.getElementById('enquiryForm');
+    const previewDemoBtn = document.getElementById('previewDemoBtn');
+
+    function openEnquiryModal(topic, customTitle, customSubtitle) {
+      if (topic && selectedTrack) {
+        const match = Array.from(selectedTrack.options).find((opt) => opt.value === topic);
+        selectedTrack.value = match ? topic : 'General Training Enquiry';
+      }
+      modalTitle.textContent = customTitle || 'Start a conversation';
+      modalSubtitle.textContent = customSubtitle || "Tell us what you want to learn. We'll help you find a course that fits.";
+      enquiryModal.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('[data-open-enquiry]').forEach((el) => {
+      el.addEventListener('click', () => openEnquiryModal(el.getAttribute('data-open-enquiry')));
+    });
+
+    if (previewDemoBtn) {
+      previewDemoBtn.addEventListener('click', () => {
+        openEnquiryModal(
+          'Online Training',
+          'Book a Live Online Demo',
+          'Experience interactive online classes with our qualified trainers. Select a course below to request a live session.'
+        );
+      });
+    }
+
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', () => enquiryModal.classList.add('hidden'));
+    }
+
+    if (enquiryModal) {
+      enquiryModal.addEventListener('click', (e) => {
+        if (e.target === enquiryModal) enquiryModal.classList.add('hidden');
+      });
+    }
+
+    if (enquiryForm) {
+      enquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const track = document.getElementById('selectedTrack').value;
+        const name = document.getElementById('learnerName').value.trim();
+        const phone = document.getElementById('learnerPhone').value.trim();
+        const goal = document.getElementById('learnerGoal').value.trim();
+
+        const subject = encodeURIComponent(`Training Enquiry — ${track}`);
+        const body = encodeURIComponent(
+          `Hello Sun Trainings Team,\n\nName: ${name}\nPhone: ${phone || 'Not provided'}\nCourse / Topic: ${track}\n\nMessage:\n${goal || 'Please share course details and upcoming batch timings.'}`
+        );
+        window.location.href = `mailto:contact@suntrainings.com?subject=${subject}&body=${body}`;
+        enquiryModal.classList.add('hidden');
+      });
+    }
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
